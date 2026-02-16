@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Valentine Love Premium with Music</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Mitr:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary-pink: #ff4b91;
+    --glow-color: rgba(255, 255, 255, 0.8);
+}
+
+*{box-sizing:border-box;}
+
+body{
+    margin:0;height:100vh;overflow:hidden;
+    background:linear-gradient(135deg,#ff9a9e,#fecfef);
+    color:white;
+    font-family: 'Mitr', sans-serif;
+}
+
+/* PAGE */
+.page{
+    position:absolute;width:100%;height:100%;
+    display:flex;justify-content:center;align-items:center;
+    flex-direction:column;
+}
+.hidden{display:none}
+
+/* LOGIN BOX */
+.login-box{
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(15px);
+    padding:50px;border-radius:30px;text-align:center;
+    box-shadow:0 15px 35px rgba(255,0,120,0.3);
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 10px rgba(255, 75, 145, 0.5);
+}
+
+input{
+    width:280px;padding:15px;margin:12px 0;
+    border:none;border-radius:15px;outline:none;
+    font-family: 'Mitr', sans-serif;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    transition: 0.3s;
+}
+input:focus { box-shadow: 0 0 15px var(--primary-pink); }
+
+button{
+    margin-top:20px;padding:15px 40px;
+    border:none;border-radius:50px;
+    background: var(--primary-pink);
+    color:white;font-size:18px;font-weight: 500;
+    cursor:pointer;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(255, 75, 145, 0.4);
+}
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 75, 145, 0.6);
+}
+
+/* PAGE 2 */
+#page2{
+    background:radial-gradient(circle at center, #ffb6c1, #ff69b4);
+    overflow:hidden;
+}
+
+/* MUSIC CONTROL */
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.4);
+    z-index: 1000;
+    font-size: 24px;
+    transition: 0.3s;
+}
+.music-btn:hover { transform: scale(1.1); background: rgba(255, 255, 255, 0.3); }
+
+/* FLOWERS */
+.flower-group{
+    position:relative;
+    width:350px;height:350px;
+    cursor: pointer;
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 10;
+}
+.flower-group:hover { transform: scale(1.15); }
+
+.bigFlower{
+    position:absolute;
+    font-size:150px;
+    filter:drop-shadow(0 0 30px white);
+    animation:floatFlower 5s ease-in-out infinite;
+    user-select: none;
+}
+.f1{left:0;top:80px}
+.f2{left:110px;top:0;font-size:170px}
+.f3{left:220px;top:90px}
+
+@keyframes floatFlower{
+    0%, 100%{transform:translateY(0) rotate(0deg)}
+    50%{transform:translateY(-30px) rotate(5deg)}
+}
+
+/* HEART TEXT ANIMATION */
+.heart-char {
+    position: absolute;
+    font-family: 'Dancing Script', cursive;
+    font-weight: bold;
+    font-size: 32px;
+    color: #fff;
+    text-shadow: 0 0 10px #fff, 0 0 20px #ff4b91;
+    transition: all 1.8s cubic-bezier(0.19, 1, 0.22, 1);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* ANIMATIONS & OTHERS */
+.star{ position:absolute;width:3px;height:3px;background:white;border-radius:50%;animation:twinkle linear infinite; }
+@keyframes twinkle{ 50%{opacity:0.3;transform:scale(0.5)} }
+.petal{ position:absolute;font-size:24px;animation:windFall linear forwards;z-index: 1; }
+@keyframes windFall{ 0%{transform:translate(0,-10vh) rotate(0deg)} 100%{transform:translate(calc(var(--windX)*2),110vh) rotate(720deg);opacity:0} }
+.heart{ position:absolute;color: rgba(255,255,255,0.6);animation:floatUp 6s linear infinite; }
+@keyframes floatUp{ from{transform:translateY(100vh) scale(1)} to{transform:translateY(-10vh) scale(1.5);opacity:0} }
+.shake{animation:shake .4s}
+@keyframes shake{ 25%{transform:translateX(-10px)} 50%{transform:translateX(10px)} 75%{transform:translateX(-10px)} }
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="m1.mp3" type="audio/mpeg">
+</audio>
+
+<div id="page1" class="page">
+    <div id="loginBox" class="login-box">
+        <h1>mail only</h1>
+        <input id="username" placeholder="ชื่อเล่นของคุณ" autocomplete="off"><br>
+        <input id="password" type="password" placeholder="วันเกิด ตัวอย่าง 11122545"><br>
+        <button onclick="goNext()">เปิดประตูดอกไม้ ❤️</button>
+    </div>
+</div>
+
+<div id="page2" class="page hidden">
+    <div class="music-btn" onclick="toggleMusic()" id="musicBtn">🎵</div>
+    
+    <div id="bouquet" class="flower-group" onclick="explodeHeartText()">
+        <div class="bigFlower f1">🌸</div>
+        <div class="bigFlower f2">🌺</div>
+        <div class="bigFlower f3">🌷</div>
+    </div>
+    <p style="position:fixed; bottom:20px; opacity:0.6; font-size: 14px;">แตะที่ดอกไม้เพื่อรับความรัก</p>
+</div>
+
+<script>
+const page1=document.getElementById("page1");
+const page2=document.getElementById("page2");
+const bouquet=document.getElementById("bouquet");
+const loginBox=document.getElementById("loginBox");
+const userInput=document.getElementById("username");
+const passInput=document.getElementById("password");
+const bgMusic=document.getElementById("bgMusic");
+const musicBtn=document.getElementById("musicBtn");
+
+const correctUser="mail";
+const correctPass="01032545";
+
+function toggleMusic() {
+    if (bgMusic.paused) {
+        bgMusic.play();
+        musicBtn.innerText = "🎵";
+    } else {
+        bgMusic.pause();
+        musicBtn.innerText = "🔇";
+    }
+}
+
+function goNext(){
+    if(userInput.value.toLowerCase() !== correctUser || passInput.value !== correctPass){
+        loginBox.classList.add("shake");
+        setTimeout(()=>loginBox.classList.remove("shake"),400);
+        return;
+    }
+    
+    // พยายามเล่นเพลงทันทีเมื่อผ่านหน้า Login
+    bgMusic.play().catch(e => console.log("Auto-play blocked, wait for interaction"));
+
+    page1.style.transition = "all 0.8s ease";
+    page1.style.filter = "blur(20px)";
+    page1.style.opacity = "0";
+    
+    setTimeout(()=>{
+        page1.classList.add("hidden");
+        page2.classList.remove("hidden");
+        bouquet.style.animation = "zoom 1.5s ease-out forwards";
+        startStars();
+        startWindFlowers();
+    },800);
+}
+
+function explodeHeartText() {
+    const text = "Happy Valentine's Day ";
+    const chars = text.split("");
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2 - 20;
+    
+    chars.forEach((char, i) => {
+        const span = document.createElement("div");
+        span.className = "heart-char";
+        span.innerText = char === " " ? "\u00A0" : char;
+        document.body.appendChild(span);
+        span.style.left = centerX + "px";
+        span.style.top = centerY + "px";
+
+        const t = (i / chars.length) * 2 * Math.PI;
+        const x = 16 * Math.pow(Math.sin(t), 3);
+        const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+
+        setTimeout(() => {
+            span.style.opacity = "1";
+            span.style.left = (centerX + x * 18) + "px";
+            span.style.top = (centerY + y * 18) + "px";
+            span.style.fontSize = "36px";
+        }, i * 60);
+
+        setTimeout(() => {
+            span.style.opacity = "0";
+            span.style.transform = `translate(${(Math.random()-0.5)*800}px, ${(Math.random()-0.5)*800}px) rotate(360deg)`;
+            setTimeout(() => span.remove(), 2000);
+        }, 5000);
+    });
+}
+
+function startStars(){
+    setInterval(()=>{
+        const s=document.createElement("div");
+        s.className="star";
+        s.style.left=Math.random()*100+"vw";
+        s.style.top=Math.random()*100+"vh";
+        s.style.animationDuration=(1+Math.random()*2)+"s";
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(),3000);
+    },150);
+}
+
+function startWindFlowers(){
+    setInterval(()=>{
+        if(page2.classList.contains("hidden")) return;
+        const p=document.createElement("div");
+        p.className="petal";
+        p.innerHTML=["🌸","🌷","✨","💖"][Math.floor(Math.random()*4)];
+        p.style.left=Math.random()*100+"vw";
+        p.style.setProperty("--windX",(Math.random()*500-250)+"px");
+        p.style.animationDuration=(5+Math.random()*5)+"s";
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(),10000);
+    },250);
+}
+
+setInterval(()=>{
+    if(!page1.classList.contains("hidden")){
+        const h=document.createElement("div");
+        h.className="heart";
+        h.innerHTML="❤";
+        h.style.left=Math.random()*100+"vw";
+        h.style.fontSize=(10+Math.random()*20)+"px";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),6000);
+    }
+},400);
+
+document.addEventListener("mousemove",(e)=>{
+    if(page2.classList.contains("hidden")) return;
+    const x=(e.clientX/window.innerWidth-.5)*30;
+    const y=(e.clientY/window.innerHeight-.5)*30;
+    bouquet.style.transform=`rotateY(${x}deg) rotateX(${-y}deg)`;
+});
+
+document.addEventListener("keydown",(e)=>{ if(e.key==="Enter") goNext(); });
+</script>
+</body>
+</html>
